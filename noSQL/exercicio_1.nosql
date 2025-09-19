@@ -1,0 +1,18 @@
+-- Exercício 1.1: Listar quantos livros não estão com o status publicado e pageCount menor que 300.
+
+db.biblioteca.find({status: {$ne: "PUBLISH"}, pageCount: {$lt: 300}})
+
+
+-- Exercício 1.2: Listar livros que contém as palavras MongoDB e SQL Server no título.
+
+db.biblioteca.find({title: {$regex: /MongoDB.*SQL\sServer | SQL\sServer.*MongoDB/}})
+
+
+-- Exercício 1.3: Busca com expressão regular onde ISBN começa com 18.
+
+db.biblioteca.find({isbn: {$regex: /^18/}})
+
+
+-- Exercício 1.4: Listar livros que contém a palavra JAVA ou Mobile na descrição do livro (LongDescription).
+
+db.biblioteca.find({longDescription: {$regex: /.*.ava.*||.*.obile.*/}})

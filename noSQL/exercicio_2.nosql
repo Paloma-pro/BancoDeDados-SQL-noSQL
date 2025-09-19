@@ -1,0 +1,18 @@
+-- Exercício 2.1: Contar quantos livros não estão com o status publicado e pageCount menor que 300.
+
+db.biblioteca.find({status: {$ne: "PUBLISH"}, pageCount: {$lt: 300}}).count()
+
+
+-- Exercício 2.2: Contar livros que contém as palavras MongoDB e SQL Server no título.
+
+db.biblioteca.find({title: {$regex: /MongoDB.*SQL\sServer | SQL\sServer.*MongoDB/}}).count()
+
+
+-- Exercício 2.3: Busca com expressão regular onde ISBN começa com 18 e contar.
+
+db.biblioteca.find({isbn: {$regex: /^18/}}).count()
+
+
+-- Exercício 2.4: Contar os livros que contém a palavra JAVA ou Mobile na descrição do livro (LongDescription).
+
+db.biblioteca.find({longDescription: {$regex: /.*.ava.*||.*.obile.*/}}).count()
